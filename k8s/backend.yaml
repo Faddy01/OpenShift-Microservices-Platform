@@ -19,3 +19,9 @@ spec:
         image: your-dockerhub/backend:latest
         ports:
         - containerPort: 3000
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: backend-secret
+              key: JWT_SECRET
